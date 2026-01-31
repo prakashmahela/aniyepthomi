@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ani Yepthomi - Leadership & Education</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #020204;
+      --text-color: #f8fafc;
+      --glass-bg: rgba(255, 255, 255, 0.02);
+      --glass-border: rgba(255, 255, 255, 0.04);
+      --accent-glow: rgba(99, 102, 241, 0.1);
+    }
+
+    body.light-mode {
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(0, 0, 0, 0.05);
+      --accent-glow: rgba(99, 102, 241, 0.05);
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      overflow-x: hidden;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      transition: background 0.5s ease, border 0.5s ease;
+    }
+
+    body.light-mode .glass {
+      box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--text-color) 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .accent-gradient {
+      background: linear-gradient(135deg, #6366f1 0%, #10b981 100%);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float-subtle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-10px) rotate(0.5deg); }
+      66% { transform: translateY(5px) rotate(-0.5deg); }
+    }
+    .animate-float-subtle {
+      animation: float-subtle 8s ease-in-out infinite;
+    }
+    @keyframes rotate-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-rotate-slow {
+      animation: rotate-slow 10s linear infinite;
+    }
+    @keyframes rotate-fast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-rotate-fast {
+      animation: rotate-fast 4s linear infinite;
+    }
+    @keyframes pulse-subtle {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.02); opacity: 0.95; }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 3s ease-in-out infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-50% - 12px)); }
+    }
+    @keyframes marquee-reverse {
+      0% { transform: translateX(calc(-50% - 12px)); }
+      100% { transform: translateX(0); }
+    }
+    .animate-marquee {
+      animation: marquee 60s linear infinite;
+    }
+    .animate-marquee-reverse {
+      animation: marquee-reverse 60s linear infinite;
+    }
+    @keyframes gradient-move {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animate-gradient {
+      background-size: 200% 200%;
+      animation: gradient-move 4s ease infinite;
+    }
+    @keyframes liquid {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg) scale(1); }
+      50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(180deg) scale(1.1); }
+    }
+    .animate-liquid {
+      animation: liquid 8s ease-in-out infinite;
+    }
+    @keyframes slide-up-reveal {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal {
+      animation: slide-up-reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes aura-flow {
+      0% { opacity: 0.3; transform: scale(1) translate(0, 0); }
+      50% { opacity: 0.5; transform: scale(1.1) translate(20px, -20px); }
+      100% { opacity: 0.3; transform: scale(1) translate(0, 0); }
+    }
+    .animate-aura {
+      animation: aura-flow 10s ease-in-out infinite;
+    }
+    
+    /* Water Flow Keyframes */
+    @keyframes water-flow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Sweep Shine Keyframes */
+    @keyframes sweep-shine {
+      0% { transform: translateX(-200%) skewX(-30deg); }
+      100% { transform: translateX(300%) skewX(-30deg); }
+    }
+
+    /* New Ambient Shimmer Keyframes for Idle State */
+    @keyframes ambient-shimmer {
+      0% { transform: translateX(-200%) skewX(-30deg); opacity: 0; }
+      15% { opacity: 0.2; }
+      35% { opacity: 0.25; }
+      55% { opacity: 0.2; }
+      75% { opacity: 0; }
+      100% { transform: translateX(300%) skewX(-30deg); opacity: 0; }
+    }
+
+    .premium-border-glow::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(from 0deg, transparent, rgba(99, 102, 241, 0.3), transparent 25%, transparent);
+      animation: rotate-slow 6s linear infinite;
+      border-radius: inherit;
+      z-index: -1;
+    }
+
+    /* 3D Feature Card Styles */
+    .features-grid {
+      perspective: 2000px;
+    }
+    .feature-card-container {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .feature-card-container:hover {
+      transform: rotateY(-12deg) rotateX(10deg) translateZ(20px);
+    }
+    .feature-card {
+      transform-style: preserve-3d;
+    }
+    .feature-card > div {
+      transform: translateZ(40px);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Premium 3D Enamel Styling for Strategic Impact (Pillars) */
+    .pillar-card {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      transform-style: preserve-3d;
+      box-shadow: 
+        0 20px 40px -15px rgba(0, 0, 0, 0.5), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    }
+    
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 40%, rgba(0,0,0,0.2) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .pillar-card-0 { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%) !important; } /* Sapphire */
+    .pillar-card-1 { background: linear-gradient(135deg, #064e3b 0%, #065f46 100%) !important; } /* Emerald */
+    .pillar-card-2 { background: linear-gradient(135deg, #09090b 0%, #18181b 100%) !important; } /* Obsidian */
+    .pillar-card-3 { background: linear-gradient(135deg, #4c0519 0%, #831843 100%) !important; } /* Garnet */
+
+    .pillar-card:hover {
+      transform: translateY(-12px) scale(1.02) !important;
+      box-shadow: 
+        0 40px 80px -20px rgba(0, 0, 0, 0.6), 
+        inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+    }
+
+    /* Light Mode Adjustments */
+    body.light-mode .text-slate-300 { color: #334155; }
+    body.light-mode .text-slate-400 { color: #475569; }
+    body.light-mode .text-slate-500 { color: #64748b; }
+    body.light-mode .text-white { color: #0f172a; }
+    body.light-mode .bg-slate-950\/60 { background-color: rgba(255, 255, 255, 0.8); }
+    body.light-mode .bg-slate-900\/30 { background-color: rgba(0, 0, 0, 0.02); }
+    body.light-mode .bg-\[\#020204\]\/95 { background-color: rgba(255, 255, 255, 0.95); }
+    body.light-mode .bg-\[\#020204\]\/90 { background-color: rgba(255, 255, 255, 0.9); }
+    body.light-mode .bg-slate-950\/20 { background-color: rgba(0, 0, 0, 0.02); }
+    body.light-mode .border-white\/5 { border-color: rgba(0, 0, 0, 0.05); }
+    body.light-mode .border-white\/10 { border-color: rgba(0, 0, 0, 0.08); }
+
+    /* Light Mode Specific Hero Button Fixes */
+    body.light-mode .hero-primary-btn {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+    }
+    body.light-mode .hero-secondary-btn {
+      color: #0f172a !important;
+      background: rgba(255, 255, 255, 0.6) !important;
+      border-color: rgba(0, 0, 0, 0.1) !important;
+    }
+    body.light-mode .hero-secondary-btn .fill-white {
+      fill: #0f172a !important;
+    }
+    body.light-mode .hero-secondary-btn svg {
+      color: #0f172a !important;
+    }
+
+    /* Light Mode Stat Card Solid Colors - Premium Palette */
+    body.light-mode .stat-card {
+      border: none !important;
+      box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.1), 0 5px 15px -5px rgba(0, 0, 0, 0.05) !important;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    }
+    body.light-mode .stat-card:hover {
+      transform: translateY(-8px) scale(1.02) !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15) !important;
+    }
+    body.light-mode .stat-card-0 { background: #6366f1 !important; }
+    body.light-mode .stat-card-1 { background: #f43f5e !important; }
+    body.light-mode .stat-card-2 { background: #0f172a !important; }
+    body.light-mode .stat-card-3 { background: #10b981 !important; }
+
+    body.light-mode .stat-card .text-white {
+      color: #ffffff !important;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+    body.light-mode .stat-card .text-slate-500 {
+      color: rgba(255, 255, 255, 0.75) !important;
+      font-weight: 800;
+      letter-spacing: 0.25em !important;
+    }
+
+    /* Light Mode Core Philosophy Water Flow Animation */
+    body.light-mode .feature-card {
+      background-size: 200% 200% !important;
+      animation: water-flow 8s ease-in-out infinite !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    body.light-mode .feature-card-0 { background: linear-gradient(135deg, #f43f5e, #fb7185, #f43f5e) !important; }
+    body.light-mode .feature-card-1 { background: linear-gradient(135deg, #1d4ed8, #3b82f6, #1d4ed8) !important; }
+    body.light-mode .feature-card-2 { background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b) !important; }
+    body.light-mode .feature-card-3 { background: linear-gradient(135deg, #7c3aed, #a78bfa, #7c3aed) !important; }
+    body.light-mode .feature-card-4 { background: linear-gradient(135deg, #0d9488, #2dd4bf, #0d9488) !important; }
+    body.light-mode .feature-card-5 { background: linear-gradient(135deg, #4f46e5, #818cf8, #4f46e5) !important; }
+
+    body.light-mode .feature-card h4, 
+    body.light-mode .feature-card p,
+    body.light-mode .feature-card span {
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    
+    body.light-mode .feature-card .bg-black\/10,
+    body.light-mode .feature-card .bg-white\/20 {
+      background-color: rgba(255, 255, 255, 0.25) !important;
+      border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    }
+
+    /* Light Mode Strategic Impact (Legacy Pillars) Premium Enamel Shine */
+    body.light-mode .pillar-card {
+      border: 1px solid rgba(255,255,255,0.05) !important;
+      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255,255,255,0.15) !important;
+    }
+    
+    body.light-mode .pillar-card-0 { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%) !important; }
+    body.light-mode .pillar-card-1 { background: linear-gradient(135deg, #064e3b 0%, #065f46 100%) !important; }
+    body.light-mode .pillar-card-2 { background: linear-gradient(135deg, #09090b 0%, #18181b 100%) !important; }
+    body.light-mode .pillar-card-3 { background: linear-gradient(135deg, #4c0519 0%, #831843 100%) !important; }
+
+    /* Updated Gloss Shine Overlay with Idle Ambient Animation */
+    body.light-mode .pillar-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0) 30%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 70%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: translateX(-200%) skewX(-30deg);
+      /* Non-hover state now has a slow infinite shimmer */
+      animation: ambient-shimmer 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+      z-index: 20;
+    }
+    /* Intensify animation on hover */
+    body.light-mode .pillar-card:hover::after {
+      animation: sweep-shine 1s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+    }
+
+    body.light-mode .pillar-card h4,
+    body.light-mode .pillar-card p,
+    body.light-mode .pillar-card span {
+      color: #ffffff !important;
+    }
+    body.light-mode .pillar-card .text-slate-300\/80 {
+      color: rgba(255,255,255,0.7) !important;
+    }
+    body.light-mode .pillar-card .text-white\/30 {
+      color: rgba(255,255,255,0.4) !important;
+    }
+
+    /* CTA Section Button Fixes for Light Mode */
+    body.light-mode .partner-btn {
+      background-color: #4f46e5 !important;
+      color: #ffffff !important;
+    }
+    body.light-mode .volunteer-btn {
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    body.light-mode .volunteer-btn:hover {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+    }
+
+    /* Header Contact Button Contrast Fix for Light Mode */
+    body.light-mode .header-contact-btn {
+      color: #ffffff !important;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
